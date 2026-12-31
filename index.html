@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caderno de AI Engineering</title>
+<meta name="claude:search" content="Site de estudos em português sobre LLMs e IA generativa, com anotações revisadas do curso AI Engineering e animações interativas: fine-tuning, atenção, embeddings, arquitetura Transformer, tradução, zero/one/few-shot, temperatura, top-k, top-p e ciclo de vida do projeto. Tem início, páginas por módulo e glossário com busca. Visual claro, com palavras em blocos coloridos de tokens.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,300..900&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<style>
+.topo{position:sticky;top:0;z-index:9;background:#fff;border-bottom:2px solid var(--tinta);padding:0 max(5vw,16px)}
+.topo>div{max-width:1240px;margin:auto;display:flex;align-items:center;gap:4px 20px;flex-wrap:wrap}
+.topo b{font:800 17px var(--titulo);margin-right:auto;padding:10px 0}
+.topo a{text-decoration:none;padding:11px 2px;font-weight:600;border-bottom:4px solid transparent}
+.topo a[aria-current]{border-color:var(--coral)}
+@media(max-width:560px){.topo b{display:none}.topo>div{justify-content:space-between}}
+</style>
+<header class="topo"><div><b>Caderno de AI Engineering</b>
+<a href="#inicio" data-nav="inicio">Início</a><a href="#modulo-1" data-nav="modulo-1">Módulo 1</a><!-- NOVO MÓDULO: link aqui --><a href="#glossario" data-nav="glossario">Glossário</a></div></header>
+
+<!-- ============ INÍCIO ============ -->
+<main class="pagina" id="inicio">
+<style>
+.heroi{padding-top:clamp(28px,4vw,56px);padding-bottom:0}
+.heroi .cab{display:grid;gap:12px 48px;margin-bottom:clamp(24px,3vw,40px)}.heroi .cab p{margin:0;align-self:end}
+.maq{background:#fff;margin:0 calc(-1*max(5vw,16px));padding:clamp(24px,3vw,44px) max(5vw,16px) 32px;border-top:2px solid var(--tinta)}
+.frase{font:800 clamp(27px,4.7vw,58px)/1.42 var(--titulo);min-height:2.84em;max-width:1240px;margin:auto}
+.frase .tk{padding:0 .22em}.frase .novo{animation:cai .5s cubic-bezier(.2,1.5,.4,1)}
+.frase .vaga{background:none;box-shadow:inset 0 0 0 3px var(--tinta);width:1.6em;color:transparent;animation:pisca 1s steps(2) infinite}
+@keyframes cai{from{transform:translateY(.8em) scale(.8);opacity:0}}@keyframes pisca{50%{opacity:.25}}
+.cands{max-width:1240px;margin:20px auto 0;display:grid;gap:4px}
+.cand{display:grid;grid-template-columns:minmax(84px,130px) 1fr 48px;align-items:center;gap:12px;font-weight:600}
+.cand i{display:block;height:26px;background:var(--ceu);width:0;transition:width .6s,background .3s}.cand.ok i{background:var(--coral)}.cand span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.maq .pe{max-width:1240px;margin:18px auto 0;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.maq .pe .nota{margin:0;flex:1 1 260px}
+@media(min-width:860px){.heroi .cab{grid-template-columns:7fr 5fr}}
+.mapa a.lin{display:grid;grid-template-columns:minmax(0,1fr);gap:2px 32px;padding:16px max(5vw,16px);margin:0 calc(-1*max(5vw,16px));background:var(--c);text-decoration:none;transition:padding .25s}
+.mapa a.lin:hover{padding-left:calc(max(5vw,16px) + 18px)}.mapa .lin>*{max-width:none}
+.mapa .lin strong{font:800 clamp(20px,2.6vw,28px)/1.15 var(--titulo)}
+@media(min-width:860px){.mapa a.lin{grid-template-columns:5fr 7fr;align-items:center}}
+.prox{border:2px dashed var(--tinta);padding:22px;margin-top:36px}.prox p{margin:.4em 0 0}
+</style>
+<section class="faixa ceu heroi"><div class="miolo cab">
+<h1>Um LLM escreve escolhendo a próxima palavra</h1>
+<p>Este é o caderno em que registro o que aprendo no programa AI Engineering: Building and Deploying AI Applications, da Coursera. Cada conceito vem com uma animação para ver a ideia funcionando.</p></div>
+<div class="maq" id="maq"><div class="frase" aria-label="O modelo lê o texto e prevê a próxima palavra."></div><div class="cands" aria-hidden="true"></div>
+<div class="pe"><button id="maq-play">Pausar</button><p class="nota">A cada rodada, o modelo dá uma probabilidade a cada candidata, escolhe uma, junta ao texto e recomeça. Valores ilustrativos.</p></div></div>
+</section>
+<section class="faixa mapa"><div class="miolo"><h2>Módulo 1: LLMs e o ciclo de vida do projeto de IA generativa</h2><p style="margin:14px 0 26px">Do que é um modelo de linguagem até as etapas para levar um projeto à prática.</p></div>
+<div id="mapa"></div>
+<div class="miolo"><div class="prox"><h3 style="margin:0">Módulo 2: Pré-treinamento do LLM e leis de escalonamento</h3><p>Próximo da fila. As anotações entram aqui assim que o módulo for concluído.</p></div></div></section>
+</main>
+
+<!-- ============ MÓDULO 1 ============ -->
+<main class="pagina" id="modulo-1">
+<style>
+.indice{display:flex;gap:0;overflow-x:auto;background:#fff;border-bottom:2px solid var(--tinta);padding:0 max(5vw,16px)}
+.indice a{flex:none;padding:11px 14px;text-decoration:none;font-weight:600;font-size:15px}.indice a:hover{background:var(--sol)}
+@media(min-width:901px){.indice{position:sticky;top:49px;z-index:8}#modulo-1 section{scroll-margin-top:36px}}
+.lado{display:grid;gap:32px 56px;align-items:start}.lado h2,.cheia h2{margin-bottom:.6em}
+@media(min-width:960px){.lado{grid-template-columns:5fr 7fr}.lado.inv{grid-template-columns:7fr 5fr}.lado.inv>:first-child{order:2}}
+.colunas{display:grid;gap:0 48px;margin-bottom:28px}@media(min-width:800px){.colunas{grid-template-columns:1fr 1fr}}.colunas h3:first-child{margin-top:0}
+.palco{background:#fff;padding:clamp(16px,2.4vw,30px);border:2px solid var(--tinta)}
+.palco h3{margin:0 0 14px}
+.rot{font-size:14px;font-weight:600;margin:0 0 4px}
+.def{font-size:clamp(20px,2.2vw,25px);line-height:1.4;font-weight:600;max-width:40ch}
+</style>
+<section class="faixa ceu"><div class="miolo"><h1 style="max-width:20ch">Introdução aos LLMs e ao ciclo de vida do projeto de IA generativa</h1></div></section>
+<nav class="indice" id="indice" aria-label="Seções do módulo 1"></nav>
+
+<section class="faixa" id="m1-fundamentos">
+<style>
+.fluxo{display:grid;gap:0}.fluxo>div{padding:16px 18px}.fluxo p{margin:0}
+.motor{background:var(--tinta);color:#fff;display:flex;align-items:center;gap:16px;overflow:hidden}
+.motor svg{width:150px;flex:none}.motor circle{fill:var(--ceu)}.motor line{stroke:#fff;stroke-opacity:.35}
+.motor.on circle{animation:acende 1.2s infinite}@keyframes acende{50%{fill:var(--sol)}}
+#compl{min-height:5.4em}@media(max-width:560px){.motor svg{width:84px}}@media(min-width:960px){#c-fluxo{position:sticky;top:124px}}
+</style>
+<div class="miolo lado"><div><h2>O que é um LLM</h2>
+<p class="def">Um modelo de linguagem grande (LLM) aprende com trilhões de palavras e guarda esse aprendizado em bilhões de parâmetros.</p>
+<p>Os parâmetros funcionam como a memória do modelo. Quanto maior a escala, mais aparecem as chamadas <strong>propriedades emergentes</strong>: capacidade de raciocinar, resolver problemas e dividir uma tarefa complexa em partes menores.</p>
+<h3>Como conversamos com ele</h3>
+<p>Em vez de código, usamos linguagem natural. A instrução que enviamos é o <strong>prompt</strong>. O ato de gerar a resposta é a <strong>inferência</strong>. O texto gerado é a <strong>completion</strong>.</p>
+<h3>Usar pronto ou adaptar</h3>
+<p>O modelo pode ser usado como está ou adaptado a um caso específico com fine-tuning. Nos dois casos, não é preciso treinar um modelo do zero. O curso foca na geração de texto, da construção e do treinamento até a implantação em aplicações que resolvem problemas de negócio e sociais.</p></div>
+<div class="palco" id="c-fluxo"><div class="fluxo">
+<div class="sol"><p class="rot">Prompt: o que você escreve</p><p id="prom" class="tks"></p></div>
+<div class="motor"><svg viewBox="0 0 150 90" aria-hidden="true"></svg><div><p class="rot">Inferência: o modelo gera</p><p>Bilhões de parâmetros calculam o próximo token, um de cada vez.</p></div></div>
+<div class="menta"><p class="rot">Completion: o que ele devolve</p><p id="compl" class="tks"></p></div></div>
+<div class="botoes" style="margin-top:16px"><button class="cheio">Gerar de novo</button></div></div></div></section>
+
+<section class="faixa sol" id="m1-fine-tuning">
+<style>
+.estante{display:flex;align-items:flex-end;gap:3px;height:270px;border-bottom:12px solid var(--tinta);overflow:hidden;padding-top:44px}
+.livro{flex:1 1 0;height:var(--h);background:var(--c);writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;transition:transform .7s cubic-bezier(.3,1.4,.5,1),background .5s,flex-grow .7s,opacity .5s;white-space:nowrap;overflow:hidden}
+.afinado .livro{background:var(--nevoa);opacity:.75}.afinado .livro.cul{background:var(--coral);opacity:1;transform:translateY(-10px);flex-grow:2.1}
+#ft-r{min-height:5em;margin:4px 0 0}
+@media(max-width:600px){.livro.some{display:none}}
+</style>
+<div class="miolo lado inv"><div><h2>Fine-tuning: especializar quem já sabe muito</h2>
+<p>Imagine um robô que fala várias línguas, mas que você quer ver brilhando em perguntas sobre culinária brasileira. Em vez de ensinar tudo do zero, você o treina um pouco mais, só com exemplos desse assunto.</p>
+<p>O modelo já tem uma biblioteca enorme de conhecimento geral. O <strong>fine-tuning</strong>, ou ajuste fino, atualiza os parâmetros para dar destaque aos livros que importam para a sua tarefa.</p>
+<h3>O que se ganha</h3><p>Respostas melhores na tarefa escolhida, com muito menos tempo, dados e custo do que treinar um modelo novo.</p></div>
+<div class="palco" id="c-ft"><div class="botoes" role="group" aria-label="Estado do modelo" style="margin-bottom:8px"><button data-v="0" aria-pressed="true">Modelo geral</button><button data-v="1" aria-pressed="false">Depois do fine-tuning</button></div>
+<div class="estante" aria-hidden="true"></div>
+<p style="margin:18px 0 0"><strong>Pergunta: o que é acarajé?</strong></p><p id="ft-r" aria-live="polite"></p></div></div></section>
+
+<section class="faixa" id="m1-aplicacoes">
+<style>
+#c-apl{display:grid;gap:0;padding:0}#c-apl>.botoes{gap:0;border-bottom:2px solid var(--tinta)}#c-apl>.botoes button{border:0;flex:1 1 auto}
+.es{display:grid}.es>div{padding:clamp(18px,3vw,34px);min-height:190px}.es p:last-child{font-size:19px;margin:0;white-space:pre-line}
+@media(min-width:760px){.es{grid-template-columns:1fr 1fr}}
+.ent{background:var(--c);padding:.1em .3em;box-decoration-break:clone;-webkit-box-decoration-break:clone}.ent small{font-size:13px;font-weight:700;margin-left:.4em}
+</style>
+<div class="miolo cheia"><h2>O que dá para fazer com um LLM</h2>
+<div class="palco" id="c-apl"><div class="botoes" role="group" aria-label="Tarefas"></div><div class="es"><div class="nevoa"><p class="rot">Entrada</p><p class="in"></p></div><div><p class="rot">Saída</p><p class="out" aria-live="polite"></p></div></div></div>
+<div class="colunas" style="margin:32px 0 0"><div><h3>Reconhecimento de entidades nomeadas (NER)</h3><p>O modelo lê um texto, encontra nomes de pessoas, lugares, organizações e datas, e classifica cada um. Assim, um texto livre vira informação estruturada. O conhecimento guardado nos parâmetros é o que permite fazer isso com precisão.</p></div>
+<div><h3>Tamanho e conexões externas</h3><p>Modelos maiores compreendem melhor as sutilezas da linguagem. Modelos menores podem alcançar bons resultados quando são ajustados para uma tarefa específica.</p><p>Ligar o LLM a fontes de dados e APIs amplia o que ele faz: passa a consultar informações atualizadas e a interagir com o mundo real.</p></div></div></div></section>
+
+<section class="faixa lilas" id="m1-antes">
+<style>
+.pista{margin-bottom:22px;position:relative}.pista .tks{font-size:clamp(17px,2.1vw,26px);line-height:2.3;margin:0;position:relative}.pista .tk{background:var(--nevoa)}
+.arcos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.pista .tks,.cena-amb .tks,.at .tks{position:relative;z-index:1}.arcos path{fill:none;stroke:var(--coral);stroke-linecap:round;transition:stroke-width .4s}
+.cena-amb{position:relative;padding-top:78px}.cena-amb .tks{font:700 clamp(18px,3vw,38px)/2.4 var(--titulo);margin:0}
+</style>
+<div class="miolo cheia"><h2>Antes do Transformer, o contexto se perdia</h2>
+<div class="colunas"><div><h3>O limite das redes recorrentes</h3><p>Os geradores de texto anteriores usavam <strong>redes neurais recorrentes (RNNs)</strong>. Elas leem uma palavra por vez, e considerar mais palavras anteriores exigia muito mais processamento e memória. Na prática, o começo da frase ia se apagando e a previsão da próxima palavra piorava.</p></div>
+<div><h3>A virada de 2017</h3><p>O artigo <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> apresentou a arquitetura <strong>Transformer</strong>. Ela processa as palavras em paralelo, aproveita bem as GPUs, treina com volumes enormes de dados e aprende a prestar atenção ao significado do que está lendo.</p></div></div>
+<div class="lado" style="grid-template-columns:minmax(0,1fr)">
+<div class="palco" id="c-rnn"><div class="pista"><h3 style="margin:0">RNN: uma palavra por vez, e a memória enfraquece</h3><p class="tks a"></p></div><div class="pista"><h3 style="margin:0 0 84px">Transformer: a frase inteira de uma vez, com ligações diretas</h3><p class="tks b"></p><svg class="arcos" aria-hidden="true"></svg></div><button class="cheio">Rever a leitura</button><p class="nota">Para entender “ótimo”, é preciso saber do que se fala: do livro, dez palavras antes.</p></div>
+<div class="palco" id="c-amb"><h3>A mesma frase pode ter dois sentidos</h3><p>Palavras têm vários significados, como “banco”, e a própria estrutura da frase pode ser ambígua. Quem estava com o livro?</p>
+<div class="botoes" role="group" aria-label="Interpretações"><button data-v="0" aria-pressed="true">O professor usou o livro</button><button data-v="1" aria-pressed="false">Os alunos tinham o livro</button></div>
+<div class="cena-amb"><p class="tks"></p><svg class="arcos" aria-hidden="true"></svg></div><p id="amb-t" aria-live="polite" style="margin:0"></p></div></div></div></section>
+
+<section class="faixa" id="m1-atencao">
+<style>
+.at{position:relative;padding-top:84px;margin:8px 0 18px}.at .tks{margin:0;line-height:3;font-family:var(--titulo);font-size:clamp(19px,2.9vw,36px)}
+.at button.tk{border:0;min-height:0;line-height:1.3;padding:.2em .3em;background:var(--nevoa);font-family:var(--titulo);font-size:1em}
+.at button.tk.eu{background:var(--tinta);color:#fff}
+#at-t{min-height:3.2em;margin:0 0 16px;max-width:none}
+.passos3{display:grid;gap:0;margin:28px 0 0;padding:0;list-style:none;max-width:none}.passos3 li{padding:20px;margin:0}@media(min-width:800px){.passos3{grid-template-columns:repeat(3,1fr)}}.passos3 strong{display:block;font:800 19px/1.25 var(--titulo);margin-bottom:6px}
+</style>
+<div class="miolo cheia"><h2>Atenção: cada palavra pesa todas as outras</h2>
+<p class="def">Toque em uma palavra e veja em quais outras o modelo se apoia para entendê-la.</p>
+<div class="palco" id="c-at"><div class="botoes" role="group" aria-label="Frase" id="at-f"><button data-v="0" aria-pressed="true">Banco de sentar</button><button data-v="1" aria-pressed="false">Banco de dinheiro</button></div>
+<div class="at"><p class="tks"></p><svg class="arcos" aria-hidden="true"></svg></div>
+<p id="at-t" aria-live="polite"></p>
+<div class="botoes" role="group" aria-label="Cabeça de atenção" id="at-h"><button data-v="0" aria-pressed="true">Cabeça A: sentido</button><button data-v="1" aria-pressed="false">Cabeça B: quem faz o quê</button><button data-v="2" aria-pressed="false">Cabeça C: vizinhança</button></div>
+<p class="nota">Linhas e letras mais grossas indicam pesos maiores. Pesos ilustrativos: num modelo real, ninguém define o tema de cada cabeça, ele surge no treinamento.</p></div>
+<ul class="passos3"><li class="ceu"><strong>Self-attention</strong>Para cada palavra, o modelo calcula quanto considerar cada uma das outras, e não só as vizinhas. Esses pesos captam dependências mesmo entre palavras distantes.</li><li class="sol"><strong>Várias cabeças</strong>Vários conjuntos de pesos são aprendidos em paralelo. Cada um capta um aspecto diferente da linguagem.</li><li class="menta"><strong>Resultado</strong>O modelo resolve ambiguidades e entende o sentido global, por isso gera textos mais precisos, coerentes e adequados ao contexto.</li></ul></div></section>
+
+<section class="faixa menta" id="m1-embeddings">
+<style>
+.mapa2{position:relative;aspect-ratio:1/.82;background:var(--nevoa);background-image:linear-gradient(#fff 2px,transparent 2px),linear-gradient(90deg,#fff 2px,transparent 2px);background-size:12.5% 12.5%}
+.mapa2 button{position:absolute;transform:translate(-50%,-50%);border:0;background:var(--c);min-height:36px;padding:4px 9px;transition:transform .3s;font-size:15px}
+.mapa2 button.eu{background:var(--tinta);color:#fff;transform:translate(-50%,-50%) scale(1.15);z-index:2}
+.mapa2 svg{position:absolute;inset:0;width:100%;height:100%}.mapa2 line{stroke:var(--coral);stroke-width:4;vector-effect:non-scaling-stroke}
+@media(max-width:560px){.mapa2{aspect-ratio:1/1.1}.mapa2 button{font-size:14px;padding:4px 6px}}
+.vet{display:flex;height:34px;margin:4px 0 0}.vet i{flex:1;background:var(--tinta);transition:opacity .5s}
+</style>
+<div class="miolo lado"><div><h2>Embeddings: palavras viram posições num mapa</h2>
+<p>O computador trabalha com números. Primeiro, a <strong>tokenização</strong> divide o texto em tokens (palavras ou partes de palavras) e dá um número a cada um.</p>
+<p>Depois, a <strong>camada de embedding</strong> transforma cada número em um vetor, isto é, uma lista longa de valores que marca uma posição em um espaço de muitas dimensões.</p>
+<p>Palavras com significados ou contextos parecidos ficam próximas. É assim que o modelo consegue fazer contas com significado, no treinamento e na inferência.</p>
+<p id="emb-t" aria-live="polite" style="font-weight:600;min-height:3.2em"></p><p class="rot">Vetor da palavra escolhida</p><div class="vet" aria-hidden="true"></div></div>
+<div class="palco" id="c-emb"><div class="mapa2"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div><p class="nota">Toque em uma palavra para ver as duas mais próximas. O mapa mostra só 2 dimensões; no Transformer original são 512.</p></div></div></section>
+
+<section class="faixa" id="m1-arquitetura">
+<style>
+.arq{display:grid;gap:32px 48px}@media(min-width:960px){.arq{grid-template-columns:4fr 8fr}}
+.etapas{list-style:none;padding:0;margin:0 0 14px}.etapas li{margin:0}.etapas button{width:100%;text-align:left;border:0;border-bottom:2px solid var(--nevoa);background:none;padding:12px;font-weight:400;line-height:1.45}.etapas button strong{display:block;font-family:var(--titulo);font-weight:800}
+.etapas button:hover{background:var(--nevoa)}.etapas [aria-current]{background:var(--sol)!important}
+.diag{display:grid;grid-template-columns:1fr 1fr;gap:10px clamp(10px,3vw,36px);align-content:start}
+.diag .bl{padding:12px;border:2px solid var(--tinta);background:#fff;font-weight:600;font-size:15px;line-height:1.35;transition:background .4s,opacity .4s;opacity:.5;position:relative}
+.diag .bl.on{opacity:1;background:var(--c)}.diag .bl small{display:block;font-size:13px;font-weight:400}
+.diag h3{margin:0}.diag .tx{min-height:104px}.diag .tk{font-size:14px;margin-bottom:2px;padding:.15em .35em;animation:cai .4s}.diag .tk small{font-size:13px}
+.diag .ponte.on::after{content:"";position:absolute;left:100%;top:50%;height:6px;width:clamp(12px,3vw,38px);background:var(--coral);animation:liga .6s;transform-origin:left}@keyframes liga{from{transform:scaleX(0)}}
+.diag .tudo{grid-column:1/-1}
+</style>
+<div class="miolo cheia"><h2>O Transformer traduzindo uma frase</h2>
+<p style="margin-bottom:28px">A arquitetura tem duas partes que trabalham juntas: o <strong>encoder</strong>, que entende a entrada, e o <strong>decoder</strong>, que gera a saída. Acompanhe uma tradução do francês, do primeiro token à frase pronta.</p>
+<div class="arq" id="c-arq"><div><ol class="etapas"></ol><div class="botoes"><button class="cheio play">Assistir</button><button class="ant">Anterior</button><button class="seg">Próxima</button></div></div>
+<div class="palco"><div class="diag">
+<p class="tudo" style="margin:0">Etapa atual: <strong id="arq-n"></strong></p>
+<h3>Encoder</h3><h3>Decoder</h3>
+<div class="bl tx" data-e="0" style="--c:var(--ceu)">Tokens em francês<div id="tk-fr"></div></div><div class="bl tx" data-e="3 4" style="--c:var(--rosa)">Tokens já gerados<div id="tk-pt"></div></div>
+<div class="bl" data-e="1" style="--c:var(--lilas)">Embedding<small>+ posição de cada palavra</small></div><div class="bl" data-e="3 4" style="--c:var(--lilas)">Embedding<small>+ posição de cada palavra</small></div>
+<div class="bl" data-e="2" style="--c:var(--sol)">Atenção multicabeça<small>todas olham para todas</small></div><div class="bl" data-e="3 4" style="--c:var(--sol)">Atenção com máscara<small>olha só para o que já saiu</small></div>
+<div class="bl ponte" data-e="2 3 4" style="--c:var(--menta)">Rede feed-forward<small>gera a representação profunda</small></div><div class="bl" data-e="3 4" style="--c:var(--coral)">Atenção ao encoder<small>consulta a frase original</small></div>
+<p class="nota" style="margin:0">Os blocos de atenção e feed-forward se repetem em camadas: 6 no artigo original, em cada lado.</p><div class="bl" data-e="3 4" style="--c:var(--menta)">Rede feed-forward<small>totalmente conectada</small></div>
+<div class="bl tudo" data-e="3 4" style="--c:var(--ceu)">Probabilidade de cada token do vocabulário<small id="arq-p">A saída indica quais tokens são os mais prováveis.</small></div>
+<div class="bl tudo" data-e="5" style="--c:var(--sol)">Tradução<div id="arq-f" style="font:800 clamp(18px,2.4vw,26px)/1.3 var(--titulo);min-height:1.3em"></div></div>
+</div><p class="nota">Diagrama simplificado do artigo Attention Is All You Need. Números dos tokens e probabilidades são ilustrativos.</p></div></div></div></section>
+
+<section class="faixa ceu" id="m1-familias">
+<style>
+.fam{display:grid;gap:36px 32px;margin-top:30px}@media(min-width:800px){.fam{grid-template-columns:repeat(3,1fr)}}
+.pic{display:flex;align-items:stretch;height:96px;font:800 20px var(--titulo);margin-bottom:18px}.pic span{flex:1;display:grid;place-items:center;border:2px solid var(--tinta)}.pic .v{border-style:dashed;opacity:.45;font-weight:500;font-size:15px}.pic .e{background:var(--sol)}.pic .d{background:var(--rosa)}.pic span+span{border-left:0}
+.fam h3{margin:0 0 6px;font-size:22px}.fam p{margin:0 0 .7em}
+</style>
+<div class="miolo"><h2>Três famílias de modelos</h2><p style="margin:14px 0 0">Nem todo modelo usa as duas partes. O que ele mantém define no que se sai melhor.</p>
+<div class="fam"><div><div class="pic"><span class="e">Encoder</span><span class="v">sem decoder</span></div><h3>Só encoder</h3><p><strong>BERT</strong></p><p>Entrada e saída têm o mesmo tamanho. É usado principalmente em classificação, como análise de sentimento.</p></div>
+<div><div class="pic"><span class="e">Encoder</span><span class="d">Decoder</span></div><h3>Encoder e decoder</h3><p><strong>BART, T5</strong></p><p>Entrada e saída podem ter tamanhos diferentes. Funciona bem em tradução e geração de texto.</p></div>
+<div><div class="pic"><span class="v">sem encoder</span><span class="d">Decoder</span></div><h3>Só decoder</h3><p><strong>GPT, BLOOM, LLaMA</strong></p><p>São os mais usados hoje e conseguem generalizar para tarefas muito diferentes.</p></div></div>
+<p style="margin:30px 0 0">Para usar um modelo na prática, não é preciso dominar cada detalhe da arquitetura. O caminho é a engenharia de prompt.</p></div></section>
+
+<section class="faixa" id="m1-prompt">
+<style>
+.jan{border:2px solid var(--tinta);display:grid}.jan>div{padding:12px 16px}.jan .ex{animation:cai .45s;background:var(--menta);border-top:2px solid #fff}
+.med{height:22px;background:var(--nevoa);margin:4px 0 0}.med i{display:block;height:100%;background:var(--coral);transition:width .5s}
+.duas{display:grid;gap:0;margin-top:18px}@media(min-width:560px){.duas{grid-template-columns:1fr 1fr}}.duas>div{padding:14px 16px;min-height:112px}.duas p{margin:0}
+</style>
+<div class="miolo lado"><div><h2>Engenharia de prompt: mostrar o que você espera</h2>
+<p>Ajustar o prompt várias vezes até obter uma resposta melhor é a <strong>engenharia de prompt</strong>. Uma das técnicas mais fortes é incluir exemplos da tarefa no próprio prompt: o <strong>aprendizado em contexto</strong>.</p>
+<ul><li><strong>Zero-shot:</strong> só a instrução e o dado. Funciona bem em modelos grandes.</li><li><strong>One-shot:</strong> um exemplo para guiar. Ajuda modelos menores.</li><li><strong>Few-shot:</strong> vários exemplos, para tarefas mais complexas ou modelos menores.</li></ul>
+<h3>O tamanho do modelo conta</h3><p>Modelos com mais parâmetros resolvem várias tarefas sem treinamento específico. Os menores vão bem em tarefas parecidas com as que viram no treinamento.</p>
+<h3>Quando os exemplos não bastam</h3><p>A <strong>janela de contexto</strong> é o limite de texto que o modelo considera de uma vez, e cada exemplo ocupa espaço nela. Se vários exemplos não resolverem, o passo seguinte é o fine-tuning, que treina o modelo com dados adicionais.</p></div>
+<div class="palco" id="c-shot"><div class="botoes" role="group" aria-label="Quantidade de exemplos" style="margin-bottom:16px"><button data-v="0" aria-pressed="true">Zero-shot</button><button data-v="1" aria-pressed="false">One-shot</button><button data-v="3" aria-pressed="false">Few-shot</button></div>
+<div class="jan"></div><p class="rot" style="margin-top:16px" id="shot-m"></p><div class="med"><i></i></div>
+<div class="duas" aria-live="polite"><div class="nevoa"><p class="rot">Modelo menor responde</p><p id="s-p"></p></div><div class="ceu"><p class="rot">Modelo maior responde</p><p id="s-g"></p></div></div><p class="nota">Respostas e contagem de tokens ilustrativas.</p></div></div></section>
+
+<section class="faixa sol" id="m1-geracao">
+<style>
+.lab{display:grid;gap:28px 44px}@media(min-width:900px){.lab{grid-template-columns:5fr 7fr}}
+.ctl label{display:flex;justify-content:space-between;font-weight:600;margin-top:14px}.ctl .nota{margin:0}
+input[type=range]{width:100%;height:44px;accent-color:var(--coral);margin:0;cursor:pointer}input:disabled{opacity:.35}
+.bar{display:grid;grid-template-columns:94px 1fr 52px;gap:10px;align-items:center;margin-bottom:4px;font-weight:600;font-size:16px;transition:opacity .3s}
+.bar>div{background:var(--nevoa);height:26px;position:relative}.bar i{display:block;height:100%;background:var(--ceu);transition:width .35s}.bar.fora{opacity:.38}.bar.fora span:first-child{text-decoration:line-through}.bar.eleita i{background:var(--coral)}
+.bar b{position:absolute;right:6px;top:0;line-height:26px;font-size:14px}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#g-fr{font:800 clamp(19px,2.4vw,27px)/1.5 var(--titulo);margin:0 0 16px}
+.params{display:grid;gap:0 40px;margin:30px 0 34px}@media(min-width:760px){.params{grid-template-columns:1fr 1fr}}.params p{margin-bottom:.4em}
+#mx-o{font-size:clamp(17px,2vw,21px);min-height:5.4em;margin:8px 0}#mx-o .cort{background:none;opacity:.25}
+</style>
+<div class="miolo cheia"><h2>Controles da geração: do previsível ao criativo</h2>
+<p>Os <strong>parâmetros de inferência</strong> mudam a forma como a próxima palavra é escolhida. São diferentes dos parâmetros aprendidos no treinamento: aqui o modelo continua o mesmo, só muda o jeito de sortear.</p>
+<div class="params"><div><h3>Greedy decoding</h3><p>Escolhe sempre a palavra mais provável. Pode repetir trechos e soar pouco criativo.</p><h3>Random sampling</h3><p>Sorteia de acordo com as probabilidades. O texto fica mais variado e natural.</p></div>
+<div><h3>Temperature</h3><p>Baixa, concentra a chance nas favoritas. Alta, distribui a chance e aumenta a diversidade.</p><h3>Top-k e top-p</h3><p>Top-k mantém só as k mais prováveis. Top-p mantém o menor grupo cujas probabilidades somam p.</p></div></div>
+<div class="palco" id="c-ger"><p id="g-fr">No café da manhã, gosto de pão com <span class="tk" id="g-w" style="--c:var(--nevoa)">…</span></p>
+<div class="lab"><div class="ctl"><div class="botoes" role="group" aria-label="Combinações prontas" id="g-pre"><button data-v="0">Preciso</button><button data-v="1">Equilibrado</button><button data-v="2">Criativo</button></div>
+<div class="botoes" role="group" aria-label="Método" id="g-met" style="margin-top:14px"><button data-v="1" aria-pressed="true">Sorteio</button><button data-v="0" aria-pressed="false">Greedy</button></div>
+<label for="g-t">Temperature <output id="o-t"></output></label><input type="range" id="g-t" min=".1" max="2" step=".1">
+<label for="g-k">Top-k <output id="o-k"></output></label><input type="range" id="g-k" min="1" max="10" step="1">
+<label for="g-p">Top-p <output id="o-p"></output></label><input type="range" id="g-p" min=".1" max="1" step=".05"></div>
+<div><div id="g-b"></div><div class="botoes" style="margin-top:16px"><button class="cheio" id="g-1">Escolher uma palavra</button><button id="g-50">Escolher 50 vezes</button></div><p class="nota" id="g-s" aria-live="polite"></p></div></div></div>
+<div class="palco" id="c-max" style="margin-top:28px"><h3>Max new tokens: o teto da resposta</h3><p style="margin:0">Limita quantos tokens novos o modelo pode gerar. É um máximo, não uma meta: ele pode terminar antes.</p>
+<p id="mx-o" class="tks"></p><div class="ctl"><label for="mx">Limite <output id="o-mx"></output></label><input type="range" id="mx" min="3" max="24" value="9"></div><p class="nota" id="mx-t" aria-live="polite" style="margin:0"></p></div></div></section>
+
+<section class="faixa rosa" id="m1-ciclo">
+<style>
+.rosa{background:var(--rosa)}
+.trilha{position:relative;padding-top:86px;margin-top:6px}.trilha ol{list-style:none;margin:0;padding:0;max-width:none;display:grid;grid-template-columns:repeat(5,1fr);position:relative;z-index:1}
+.trilha li{margin:0;padding:16px 12px;background:var(--nevoa);font:800 clamp(15px,1.7vw,21px)/1.2 var(--titulo);transition:background .4s,transform .4s;min-height:76px}
+.trilha li.foi{background:var(--menta)}.trilha li.on{background:var(--coral);transform:translateY(-8px)}
+.placar{display:grid;gap:18px 40px;margin:24px 0 18px}@media(min-width:760px){.placar{grid-template-columns:1fr 1fr}}.placar p{margin:0}#ci-t{min-height:5em}
+.nivel{position:relative;height:34px;background:var(--nevoa);margin:8px 0 26px}.nivel i{display:block;height:100%;width:0;background:var(--ceu);transition:width .8s,background .3s}.nivel i.ok{background:var(--menta)}
+.nivel b{position:absolute;left:85%;top:-6px;bottom:-6px;border-left:4px solid var(--tinta)}.nivel b span{position:absolute;top:100%;left:0;transform:translateX(-50%);font-size:14px;white-space:nowrap}
+.tec{display:flex;flex-wrap:wrap}.tec .tk{--c:var(--nevoa);font-weight:600}.tec .tk.on{--c:var(--sol)}
+#m1-ciclo .colunas{margin:32px 0 0}@media(min-width:1000px){#m1-ciclo .colunas{grid-template-columns:repeat(3,1fr)}}#m1-ciclo .colunas h3{margin-top:0}
+@media(max-width:640px){.trilha{padding-top:0}.trilha .arcos{display:none}.trilha ol{grid-template-columns:1fr}.trilha li{min-height:0;padding:10px 14px}.trilha li.on{transform:translateX(8px)}#m1-ciclo .colunas>div{margin-bottom:24px}}
+</style>
+<div class="miolo cheia"><h2>Do escopo à aplicação: o ciclo de vida do projeto</h2>
+<p class="def">Um projeto de IA generativa começa pelo escopo e passa por rodadas de ajuste e avaliação até ficar pronto para uso.</p>
+<div class="palco" id="c-ciclo"><h3>O escopo muda o resto do caminho</h3><div class="botoes" role="group" aria-label="Escopo do projeto"><button data-v="0" aria-pressed="true">Focado: resumir chamados</button><button data-v="1" aria-pressed="false">Amplo: fazer de tudo um pouco</button></div>
+<div class="trilha"><ol><li>Definir o escopo</li><li>Escolher o modelo</li><li>Adaptar</li><li>Avaliar</li><li>Implantar</li></ol><svg class="arcos" aria-hidden="true"></svg></div>
+<div class="placar"><p id="ci-t"></p><div><p class="rot">Desempenho na avaliação: <span id="ci-n"></span></p><div class="nivel"><i></i><b><span>Meta 85%</span></b></div><p class="rot" style="margin-top:34px">Técnicas usadas</p><div class="tec"><span class="tk">Engenharia de prompt</span><span class="tk">Fine-tuning</span><span class="tk">RLHF</span></div></div></div>
+<div class="botoes"><button class="cheio play">Assistir</button><button class="ant">Anterior</button><button class="seg">Próxima</button></div><p class="nota">Percurso e percentuais ilustrativos. Na prática, a ordem e o número de rodadas variam.</p></div>
+<div class="colunas"><div><h3>Escopo e modelo</h3><p>Defina com precisão o que o LLM precisa fazer: uma tarefa específica ou várias. Um escopo claro economiza tempo e recursos computacionais.</p><p>Depois vem a decisão entre treinar um modelo do zero ou partir de um <strong>modelo base</strong> já treinado, que é o caminho mais comum.</p></div>
+<div><h3>Adaptação e alinhamento</h3><p>Três técnicas melhoram o modelo: a engenharia de prompt, o fine-tuning com aprendizado supervisionado e o <strong>aprendizado por reforço com feedback humano (RLHF)</strong>.</p><p>A avaliação é contínua. Ela verifica o desempenho e o alinhamento, isto é, se as respostas seguem o que as pessoas esperam.</p></div>
+<div><h3>Implantação</h3><p>Com o desempenho desejado, o modelo é otimizado e integrado à infraestrutura da aplicação.</p><p>É preciso planejar para as limitações dos LLMs, como inventar informações ou desconhecer fatos recentes. Uma estratégia é conectar o modelo a fontes de dados externas.</p></div></div></div></section>
+</main>
+
+<!-- NOVO MÓDULO: <main class="pagina" id="modulo-2"> ... </main> -->
+
+<!-- ============ GLOSSÁRIO ============ -->
+<main class="pagina" id="glossario">
+<style>
+#g-q{width:min(100%,520px);min-height:52px;border:2px solid var(--tinta);background:#fff;padding:8px 14px;font-size:18px;border-radius:0}
+.gl{display:grid;gap:0 48px;margin:0}@media(min-width:800px){.gl{grid-template-columns:1fr 1fr}}
+.gl div{padding:18px 0;border-bottom:2px solid var(--nevoa)}.gl dt{font:800 20px var(--titulo);margin-bottom:4px}.gl dd{margin:0}.gl a{font-size:15px;display:inline-block;padding:6px 0}
+</style>
+<section class="faixa menta"><div class="miolo"><h1>Glossário</h1><p style="margin:14px 0 20px">Os termos do curso em uma frase, com atalho para a animação.</p><label for="g-q" class="rot" style="display:block">Buscar termo</label><input id="g-q" type="search" placeholder="Ex.: atenção"></div></section>
+<section class="faixa"><div class="miolo"><dl class="gl" id="gl"></dl><p id="gl-v" hidden>Nenhum termo encontrado. Tente uma palavra mais curta.</p></div></section>
+</main>
+
+<footer class="faixa nevoa" style="padding-block:32px"><div class="miolo"><p style="margin:0;max-width:none">Anotações de Railander Guilherme. Material de estudo pessoal, sem vínculo oficial com a Coursera.</p></div></footer>
+<script src="nucleo.js"></script>
+<script src="modulo-1.js"></script>
+<!-- NOVO MÓDULO: <script src="modulo-2.js"></script> -->
+<script>Site.iniciar()</script>
+<script src="contador.js"></script>
+</body></html>

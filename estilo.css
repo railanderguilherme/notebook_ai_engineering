@@ -1,0 +1,23 @@
+/* Identidade: todo texto vira token. Blocos retos e coloridos, sempre em tema claro.
+   Paleta: céu (dominante), sol (apoio), coral (destaque), menta/rosa/lilás (tokens). */
+:root{--ceu:#7fdcff;--sol:#ffe45c;--coral:#ff5a4a;--rosa:#ffb0c0;--menta:#93f0c8;--lilas:#d2c4ff;--tinta:#0a1b3d;--branco:#fff;--nevoa:#e9eef5;
+--titulo:"Anybody","Arial Black",sans-serif;--texto:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;color-scheme:light}
+body{margin:0;background:#fff;color:var(--tinta);font:17px/1.6 var(--texto);overflow-x:clip}
+h1,h2,h3{font-family:var(--titulo);font-weight:800;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.8vw,42px)}h3{font-size:19px;line-height:1.25;margin:1.5em 0 .35em}
+p{margin:0 0 1em;max-width:66ch}ul,ol{padding-left:1.15em;margin:0 0 1em;max-width:66ch}li{margin-bottom:.45em}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}a:hover{text-decoration-color:var(--coral)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:2px solid var(--tinta);min-height:44px;padding:6px 16px;font-weight:600;border-radius:0}
+button:hover{background:var(--sol)}button[aria-pressed=true],button.cheio{background:var(--tinta);color:#fff}button.cheio:hover{background:#24407c}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.faixa{padding:clamp(44px,6vw,88px) max(5vw,16px)}.miolo{max-width:1240px;margin:auto}
+.ceu{background:var(--ceu)}.sol{background:var(--sol)}.menta{background:var(--menta)}.lilas{background:var(--lilas)}.nevoa{background:var(--nevoa)}
+.tk{display:inline-block;background:var(--c,var(--ceu));padding:.12em .3em;transition:background .35s,opacity .35s,transform .35s}
+.tks{line-height:1.75;max-width:none}
+.botoes{display:flex;flex-wrap:wrap;gap:8px}.nota{font-size:14px;line-height:1.5;margin:14px 0 0}
+.oculta{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
